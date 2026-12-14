@@ -1,0 +1,1241 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ÔN TẬP CUỐI KÌ I - TOÁN 10 (NĂM HỌC 2026 - 2027)</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Font: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+
+  <!-- MathJax v3 cho ký hiệu toán học chuẩn xác -->
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']],
+        processEscapes: true
+      },
+      options: {
+        skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+      },
+      startup: {
+        typeset: false
+      }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+  <style>
+    * {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    }
+
+    body {
+      background: radial-gradient(circle at top left, #f3e8ff 0%, #eef2ff 45%, #f8fafc 100%);
+      min-height: 100vh;
+    }
+
+    /* Hiệu ứng thẻ Quizizz */
+    .quiz-card {
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(226, 232, 240, 0.9);
+      box-shadow: 0 12px 30px -10px rgba(79, 70, 229, 0.12);
+    }
+
+    /* Nút đáp án 4 màu đặc trưng dạng Quizizz */
+    .opt-btn {
+      transition: transform 0.14s ease, box-shadow 0.14s ease, filter 0.14s ease;
+    }
+    .opt-btn:hover:not(:disabled) {
+      transform: translateY(-2px);
+      filter: brightness(1.03);
+    }
+    .opt-btn:active:not(:disabled) {
+      transform: translateY(1px);
+    }
+
+    .opt-A {
+      background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+      box-shadow: 0 5px 0 #1e3a8a;
+    }
+    .opt-B {
+      background: linear-gradient(135deg, #0d9488 0%, #0f766e 100%);
+      box-shadow: 0 5px 0 #115e59;
+    }
+    .opt-C {
+      background: linear-gradient(135deg, #d97706 0%, #b45309 100%);
+      box-shadow: 0 5px 0 #78350f;
+    }
+    .opt-D {
+      background: linear-gradient(135deg, #db2777 0%, #be185d 100%);
+      box-shadow: 0 5px 0 #831843;
+    }
+
+    .opt-btn:active:not(:disabled) {
+      box-shadow: 0 1px 0 rgba(0, 0, 0, 0.25);
+    }
+
+    @keyframes popIn {
+      0% { opacity: 0; transform: scale(0.96) translateY(6px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    .animate-pop {
+      animation: popIn 0.22s ease-out forwards;
+    }
+
+    /* Thanh cuộn gọn đẹp */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f1f5f9;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+  </style>
+</head>
+<body class="text-slate-800 antialiased selection:bg-indigo-600 selection:text-white">
+
+  <!-- Toast thông báo thay thế alert() -->
+  <div id="toastBox" class="fixed bottom-5 right-5 z-50 hidden max-w-sm rounded-xl bg-slate-900 px-4 py-3 text-sm font-medium text-white shadow-xl border border-slate-700 flex items-center gap-2.5 animate-pop">
+    <span id="toastIcon" class="text-emerald-400 text-base">✓</span>
+    <span id="toastText">Đã sao chép!</span>
+  </div>
+
+  <!-- Thanh điều hướng trên cùng -->
+  <header class="sticky top-0 z-30 border-b border-indigo-100 bg-white/90 backdrop-blur-md shadow-sm">
+    <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6">
+      <div class="flex items-center gap-3">
+        <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-purple-600 via-indigo-600 to-blue-600 text-white font-black text-lg shadow-md">
+          Q10
+        </div>
+        <div>
+          <h1 class="text-sm sm:text-base font-extrabold tracking-tight text-slate-900">
+            ÔN TẬP CUỐI KÌ I - TOÁN 10 <span class="text-indigo-600">(2026 - 2027)</span>
+          </h1>
+          <p class="text-xs text-slate-500">Chương trình GDPT 2018 • 39 câu trắc nghiệm bám sát Bảng Đặc Tả</p>
+        </div>
+      </div>
+
+      <!-- Các nút chuyển màn hình chính -->
+      <nav class="flex items-center gap-2">
+        <button id="navQuizBtn" onclick="switchView('lobby')" class="rounded-xl bg-indigo-600 px-3.5 py-2 text-xs sm:text-sm font-bold text-white shadow-sm hover:bg-indigo-700 transition cursor-pointer">
+          🎮 Làm Quiz
+        </button>
+        <button id="navExportBtn" onclick="switchView('export')" class="rounded-xl border border-indigo-200 bg-indigo-50 px-3.5 py-2 text-xs sm:text-sm font-bold text-indigo-700 hover:bg-indigo-100 transition cursor-pointer">
+          📤 Xuất CSV / Canvas
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Nội dung chính -->
+  <main class="mx-auto max-w-6xl px-4 py-6 sm:px-6">
+
+    <!-- ==================== MÀN HÌNH 1: THIẾT LẬP / SẢNH CHỜ ==================== -->
+    <section id="lobbyView" class="space-y-6 animate-pop">
+      <!-- Banner giới thiệu -->
+      <div class="quiz-card rounded-3xl p-6 sm:p-8 relative overflow-hidden">
+        <div class="relative z-10 max-w-3xl space-y-3">
+          <span class="inline-flex items-center gap-1.5 rounded-full bg-purple-100 px-3 py-1 text-xs font-bold text-purple-700">
+            ⚡ Đấu trường ôn tập trực tuyến • Toán 10 HK1
+          </span>
+          <h2 class="text-2xl sm:text-3xl font-black text-slate-900 leading-tight">
+            Chinh phục 39 câu hỏi trọng tâm Cuối Kì I
+          </h2>
+          <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
+            Hệ thống câu hỏi được biên soạn đồng bộ với <strong>Bảng Đặc Tả</strong> (5 chương, 14 bài), tích hợp tính điểm <strong>XP</strong>, <strong>chuỗi câu đúng (Streak)</strong>, đếm ngược thời gian, giải thích chi tiết từng câu và công cụ xuất <strong>CSV / mã câu hỏi Canvas & Quizizz</strong>.
+          </p>
+        </div>
+      </div>
+
+      <!-- Khung cấu hình chế độ làm bài -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <!-- Cột trái: Chọn chương & tùy chọn đảo -->
+        <div class="lg:col-span-2 quiz-card rounded-2xl p-6 space-y-5">
+          <div class="flex items-center justify-between">
+            <h3 class="text-lg font-extrabold text-slate-900">1. Chọn phạm vi chương ôn tập</h3>
+            <span id="selectedCountBadge" class="rounded-lg bg-indigo-100 px-2.5 py-1 text-xs font-bold text-indigo-700">
+              39 câu hỏi
+            </span>
+          </div>
+
+          <div id="chapterFilterGroup" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <!-- Nút lọc chương render bằng JS -->
+          </div>
+
+          <div class="pt-2 border-t border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <label class="flex items-center gap-3 cursor-pointer select-none">
+              <input id="shuffleQuestionsToggle" type="checkbox" checked class="h-5 w-5 rounded border-slate-300 text-indigo-600 focus:ring-indigo-500" />
+              <span class="text-sm font-semibold text-slate-700">Đảo thứ tự câu hỏi</span>
+            </label>
+
+            <label class="flex items-center gap-3 cursor-pointer select-none">
+              <input id="shuffleOptionsToggle" type="checkbox" checked class="h-5 w-5 rounded border-slate-300 text-indigo-600 focus:ring-indigo-500" />
+              <span class="text-sm font-semibold text-slate-700">Đảo thứ tự phương án A, B, C, D</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Cột phải: Thời gian & Bắt đầu -->
+        <div class="quiz-card rounded-2xl p-6 flex flex-col justify-between space-y-6">
+          <div class="space-y-4">
+            <h3 class="text-lg font-extrabold text-slate-900">2. Thời gian mỗi câu</h3>
+            <div class="grid grid-cols-3 gap-2">
+              <button type="button" data-time="30" onclick="selectTimerMode(30)" class="timer-choice rounded-xl border-2 border-slate-200 py-2.5 text-sm font-bold text-slate-700 hover:border-indigo-400 cursor-pointer">
+                30s
+              </button>
+              <button type="button" data-time="45" onclick="selectTimerMode(45)" class="timer-choice rounded-xl border-2 border-indigo-600 bg-indigo-50 py-2.5 text-sm font-bold text-indigo-700 cursor-pointer">
+                45s
+              </button>
+              <button type="button" data-time="0" onclick="selectTimerMode(0)" class="timer-choice rounded-xl border-2 border-slate-200 py-2.5 text-sm font-bold text-slate-700 hover:border-indigo-400 cursor-pointer">
+                Không giới hạn
+              </button>
+            </div>
+
+            <div class="rounded-xl bg-amber-50 border border-amber-200 p-3.5 text-xs text-amber-900 space-y-1">
+              <div class="font-bold">💡 Cơ chế tính điểm XP kiểu Quizizz:</div>
+              <div>• Trả lời đúng: <strong>+100 XP</strong> + thưởng tốc độ (tối đa +50 XP).</div>
+              <div>• Chuỗi đúng liên tiếp (Streak ≥ 2): thưởng thêm <strong>+25 XP/câu</strong>.</div>
+            </div>
+          </div>
+
+          <button type="button" onclick="startQuiz()" class="w-full rounded-2xl bg-gradient-to-r from-purple-600 via-indigo-600 to-blue-600 py-4 text-base font-extrabold text-white shadow-lg shadow-indigo-200 hover:brightness-105 active:scale-[0.99] transition cursor-pointer">
+            🚀 BẮT ĐẦU LÀM BÀI
+          </button>
+        </div>
+      </div>
+
+      <!-- Bảng phân bổ 39 câu theo đặc tả -->
+      <div class="quiz-card rounded-2xl p-6">
+        <h3 class="text-base font-extrabold text-slate-900 mb-3">📊 Cấu trúc 39 câu hỏi bám sát Bảng Đặc Tả</h3>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-xs sm:text-sm">
+            <thead>
+              <tr class="border-b border-slate-200 bg-slate-50 text-slate-700">
+                <th class="py-2.5 px-3 font-bold">Chương</th>
+                <th class="py-2.5 px-3 font-bold">Phạm vi câu</th>
+                <th class="py-2.5 px-3 font-bold text-center">Số câu</th>
+                <th class="py-2.5 px-3 font-bold">Trọng tâm kiến thức & mức độ</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100">
+              <tr>
+                <td class="py-2.5 px-3 font-semibold text-indigo-700">Chương I. Mệnh đề và tập hợp</td>
+                <td class="py-2.5 px-3 font-mono">C1 – C8</td>
+                <td class="py-2.5 px-3 text-center font-bold">8</td>
+                <td class="py-2.5 px-3 text-slate-600">Mệnh đề, phủ định, ∀/∃; tập con, giao/hợp/hiệu/phần bù khoảng đoạn, bài toán đếm (NB, TH, VD).</td>
+              </tr>
+              <tr>
+                <td class="py-2.5 px-3 font-semibold text-indigo-700">Chương II. BPT & Hệ BPT bậc nhất hai ẩn</td>
+                <td class="py-2.5 px-3 font-mono">C9 – C13</td>
+                <td class="py-2.5 px-3 text-center font-bold">5</td>
+                <td class="py-2.5 px-3 text-slate-600">Nghiệm & miền nghiệm BPT, hệ BPT bậc nhất hai ẩn; tìm giá trị lớn nhất/nhỏ nhất của $F = ax + by$ (NB, TH, VD).</td>
+              </tr>
+              <tr>
+                <td class="py-2.5 px-3 font-semibold text-indigo-700">Chương III. Hệ thức lượng trong tam giác</td>
+                <td class="py-2.5 px-3 font-mono">C14 – C20</td>
+                <td class="py-2.5 px-3 text-center font-bold">7</td>
+                <td class="py-2.5 px-3 text-slate-600">Giá trị lượng giác góc $0^\circ$ đến $180^\circ$, góc bù nhau; định lí côsin, định lí sin, diện tích tam giác, bài toán thực tế (NB, TH, VD).</td>
+              </tr>
+              <tr>
+                <td class="py-2.5 px-3 font-semibold text-indigo-700">Chương IV. Vectơ</td>
+                <td class="py-2.5 px-3 font-mono">C21 – C31</td>
+                <td class="py-2.5 px-3 text-center font-bold">11</td>
+                <td class="py-2.5 px-3 text-slate-600">Khái niệm vectơ, tổng/hiệu, tích vectơ với một số, trọng tâm/trung điểm; tọa độ vectơ; tích vô hướng & góc/vuông góc/công lực (NB, TH, VD).</td>
+              </tr>
+              <tr>
+                <td class="py-2.5 px-3 font-semibold text-indigo-700">Chương V. Số đặc trưng mẫu số liệu không ghép nhóm</td>
+                <td class="py-2.5 px-3 font-mono">C32 – C39</td>
+                <td class="py-2.5 px-3 text-center font-bold">8</td>
+                <td class="py-2.5 px-3 text-slate-600">Số gần đúng & quy tròn; số trung bình, trung vị, tứ phân vị, mốt; khoảng biến thiên, khoảng tứ phân vị, phương sai, độ lệch chuẩn (NB, TH, VD).</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== MÀN HÌNH 2: ĐANG LÀM QUIZ ==================== -->
+    <section id="quizView" class="hidden space-y-5 animate-pop">
+      <!-- Thanh trạng thái XP / Streak / Câu hỏi / Đồng hồ -->
+      <div class="quiz-card rounded-2xl p-4 sm:px-6 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <span id="questionCounter" class="rounded-xl bg-slate-900 px-3 py-1.5 text-xs sm:text-sm font-extrabold text-white">
+            Câu 1 / 39
+          </span>
+          <span id="qLevelBadge" class="rounded-lg bg-blue-100 px-2.5 py-1 text-xs font-bold text-blue-700">
+            Nhận biết
+          </span>
+          <span id="qCodeBadge" class="hidden sm:inline-block text-xs font-semibold text-slate-500">
+            Mã gốc: C1
+          </span>
+        </div>
+
+        <div class="flex items-center gap-2.5 sm:gap-4">
+          <div id="streakPill" class="rounded-xl bg-orange-100 px-3 py-1.5 text-xs sm:text-sm font-extrabold text-orange-700">
+            🔥 Streak: 0
+          </div>
+          <div id="xpPill" class="rounded-xl bg-purple-100 px-3 py-1.5 text-xs sm:text-sm font-extrabold text-purple-700">
+            ⭐ 0 XP
+          </div>
+          <div id="timerPill" class="rounded-xl bg-emerald-100 px-3 py-1.5 text-xs sm:text-sm font-extrabold text-emerald-800">
+            ⏱️ 45s
+          </div>
+        </div>
+      </div>
+
+      <!-- Thanh tiến độ -->
+      <div class="w-full h-2.5 rounded-full bg-slate-200 overflow-hidden">
+        <div id="progressBar" class="h-full bg-gradient-to-r from-purple-600 to-indigo-600 transition-all duration-300" style="width: 0%;"></div>
+      </div>
+
+      <!-- Thẻ câu hỏi -->
+      <div class="quiz-card rounded-3xl p-6 sm:p-8 space-y-6">
+        <div class="space-y-2">
+          <div id="qChapterLabel" class="text-xs font-bold uppercase tracking-wider text-indigo-600">
+            Chương I • Bài 1
+          </div>
+          <h2 id="questionText" class="text-lg sm:text-xl font-extrabold text-slate-900 leading-relaxed">
+            Nội dung câu hỏi...
+          </h2>
+        </div>
+
+        <!-- 4 đáp án A, B, C, D -->
+        <div id="optionsContainer" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <!-- Render bằng JS -->
+        </div>
+
+        <!-- Khung phản hồi & lời giải chi tiết -->
+        <div id="feedbackBox" class="hidden rounded-2xl p-5 border space-y-2 animate-pop">
+          <div class="flex items-center justify-between gap-2">
+            <div id="feedbackTitle" class="text-base font-extrabold"></div>
+            <div id="feedbackXpGain" class="text-xs font-extrabold px-2.5 py-1 rounded-lg bg-white/80"></div>
+          </div>
+          <div id="feedbackExplanation" class="text-sm text-slate-700 leading-relaxed"></div>
+        </div>
+
+        <!-- Nút điều hướng -->
+        <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-slate-100">
+          <button type="button" onclick="confirmQuitQuiz()" class="rounded-xl border border-slate-200 px-4 py-2.5 text-xs sm:text-sm font-bold text-slate-600 hover:bg-slate-50 transition cursor-pointer">
+            ← Thoát về sảnh
+          </button>
+
+          <button id="nextQuestionBtn" type="button" onclick="nextQuestion()" disabled class="rounded-xl bg-indigo-600 px-6 py-3 text-sm font-extrabold text-white shadow-md hover:bg-indigo-700 disabled:opacity-40 disabled:cursor-not-allowed transition cursor-pointer">
+            Câu tiếp theo →
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== MÀN HÌNH 3: TỔNG KẾT KẾT QUẢ ==================== -->
+    <section id="resultView" class="hidden space-y-6 animate-pop">
+      <div class="quiz-card rounded-3xl p-6 sm:p-8 text-center space-y-4">
+        <div class="inline-flex h-16 w-16 items-center justify-center rounded-2xl bg-gradient-to-br from-amber-400 to-orange-500 text-3xl text-white shadow-lg mx-auto">
+          🏆
+        </div>
+        <h2 class="text-2xl sm:text-3xl font-black text-slate-900">Hoàn thành chặng ôn tập!</h2>
+        <p id="resultSummarySub" class="text-sm text-slate-600">Kết quả chi tiết của bạn trên bộ câu hỏi đã chọn.</p>
+
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 max-w-3xl mx-auto pt-2">
+          <div class="rounded-2xl bg-indigo-50 p-4 border border-indigo-100">
+            <div class="text-xs font-bold text-indigo-600">ĐIỂM HỆ 10</div>
+            <div id="score10Value" class="text-2xl font-black text-indigo-900 mt-1">0,0</div>
+          </div>
+          <div class="rounded-2xl bg-emerald-50 p-4 border border-emerald-100">
+            <div class="text-xs font-bold text-emerald-600">SỐ CÂU ĐÚNG</div>
+            <div id="correctCountValue" class="text-2xl font-black text-emerald-900 mt-1">0/0</div>
+          </div>
+          <div class="rounded-2xl bg-purple-50 p-4 border border-purple-100">
+            <div class="text-xs font-bold text-purple-600">TỔNG XP</div>
+            <div id="totalXpValue" class="text-2xl font-black text-purple-900 mt-1">0</div>
+          </div>
+          <div class="rounded-2xl bg-orange-50 p-4 border border-orange-100">
+            <div class="text-xs font-bold text-orange-600">STREAK CAO NHẤT</div>
+            <div id="bestStreakValue" class="text-2xl font-black text-orange-900 mt-1">0</div>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-center gap-3 pt-4">
+          <button type="button" onclick="startQuiz()" class="rounded-xl bg-indigo-600 px-5 py-3 text-sm font-extrabold text-white hover:bg-indigo-700 transition cursor-pointer">
+            🔄 Làm lại ngay
+          </button>
+          <button type="button" onclick="switchView('lobby')" class="rounded-xl border border-slate-200 bg-white px-5 py-3 text-sm font-bold text-slate-700 hover:bg-slate-50 transition cursor-pointer">
+            ⚙️ Đổi chế độ / Chương
+          </button>
+        </div>
+      </div>
+
+      <!-- Danh sách ôn lại từng câu -->
+      <div class="quiz-card rounded-2xl p-6 space-y-4">
+        <h3 class="text-lg font-extrabold text-slate-900">📝 Chi tiết từng câu hỏi & lời giải</h3>
+        <div id="reviewList" class="space-y-3"></div>
+      </div>
+    </section>
+
+    <!-- ==================== MÀN HÌNH 4: XUẤT CSV / CANVAS ==================== -->
+    <section id="exportView" class="hidden space-y-6 animate-pop">
+      <div class="quiz-card rounded-2xl p-6 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 class="text-xl font-black text-slate-900">📤 Xuất dữ liệu Quizizz / Canvas (CSV & Mã câu hỏi)</h2>
+            <p class="text-sm text-slate-600">
+              Hỗ trợ tải tệp <strong>.csv</strong> tương thích import câu hỏi trắc nghiệm và sao chép nhanh danh sách câu hỏi chuẩn hóa cho Quizizz / Canvas.
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" onclick="downloadCSV()" class="rounded-xl bg-emerald-600 px-4 py-2.5 text-xs sm:text-sm font-extrabold text-white hover:bg-emerald-700 transition cursor-pointer">
+              ⬇️ Tải file CSV (39 câu)
+            </button>
+            <button type="button" onclick="copyFormattedBank()" class="rounded-xl bg-indigo-600 px-4 py-2.5 text-xs sm:text-sm font-extrabold text-white hover:bg-indigo-700 transition cursor-pointer">
+              📋 Sao chép toàn bộ 39 câu
+            </button>
+          </div>
+        </div>
+
+        <div class="rounded-xl bg-slate-50 border border-slate-200 p-3 text-xs text-slate-600">
+          <strong>Hướng dẫn nhanh:</strong> Nhấn <em>Tải file CSV (39 câu)</em> để mở bằng Excel/Google Sheets hoặc import vào ngân hàng câu hỏi/Quizizz; hoặc nhấn <em>Sao chép toàn bộ 39 câu</em> để dán trực tiếp vào Canvas Quiz / tài liệu soạn đề.
+        </div>
+
+        <textarea id="exportPreviewArea" readonly rows="18" class="w-full rounded-2xl border border-slate-200 bg-slate-900 p-4 font-mono text-xs text-emerald-300 focus:outline-none"></textarea>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    // =========================================================================
+    // DỮ LIỆU 39 CÂU HỎI TRẮC NGHIỆM BÁM SÁT BẢNG ĐẶC TẢ TOÁN 10 HK1 (GDPT 2018)
+    // =========================================================================
+    const CHAPTERS = [
+      { id: 'ALL', name: 'Tất cả 5 chương (39 câu)', short: 'Toàn bộ HK1' },
+      { id: 'C1', name: 'Chương I. Mệnh đề và tập hợp (8 câu)', short: 'Chương I' },
+      { id: 'C2', name: 'Chương II. BPT & Hệ BPT bậc nhất hai ẩn (5 câu)', short: 'Chương II' },
+      { id: 'C3', name: 'Chương III. Hệ thức lượng trong tam giác (7 câu)', short: 'Chương III' },
+      { id: 'C4', name: 'Chương IV. Vectơ (11 câu)', short: 'Chương IV' },
+      { id: 'C5', name: 'Chương V. Số đặc trưng mẫu số liệu (8 câu)', short: 'Chương V' }
+    ];
+
+    const QUESTIONS = [
+      // ---------------- CHƯƠNG I: MỆNH ĐỀ VÀ TẬP HỢP (C1 - C8: 8 câu) ----------------
+      {
+        num: 1, chapter: 'C1', chapterLabel: 'Chương I - Bài 1: Mệnh đề', level: 'NB',
+        q: 'Phát biểu nào sau đây là một mệnh đề toán học?',
+        options: [
+          'Hôm nay trời đẹp quá!',
+          'Phương trình $x^2 - 3x + 2 = 0$ có hai nghiệm phân biệt.',
+          '$2x + 5 = 11$.',
+          'Các bạn hãy làm bài tập về nhà nhé!'
+        ],
+        ans: 1,
+        exp: 'Phương trình $x^2 - 3x + 2 = 0$ có $\\Delta = (-3)^2 - 4(1)(2) = 1 > 0$ nên luôn có hai nghiệm phân biệt: đây là mệnh đề toán học đúng. Câu cảm thán, mệnh đề chứa biến ($2x+5=11$) và câu mệnh lệnh không phải là mệnh đề.'
+      },
+      {
+        num: 2, chapter: 'C1', chapterLabel: 'Chương I - Bài 1: Mệnh đề', level: 'NB',
+        q: 'Mệnh đề phủ định của mệnh đề $P: "\\forall x \\in \\mathbb{R}, x^2 + 1 > 0"$ là:',
+        options: [
+          '$\\overline{P}: "\\forall x \\in \\mathbb{R}, x^2 + 1 \\le 0"$.',
+          '$\\overline{P}: "\\exists x \\in \\mathbb{R}, x^2 + 1 < 0"$.',
+          '$\\overline{P}: "\\exists x \\in \\mathbb{R}, x^2 + 1 \\le 0"$.',
+          '$\\overline{P}: "\\forall x \\in \\mathbb{R}, x^2 + 1 < 0"$.'
+        ],
+        ans: 2,
+        exp: 'Phủ định của $\\forall$ là $\\exists$, và phủ định của dấu $>$ là $\\le$. Do đó $\\overline{P}: "\\exists x \\in \\mathbb{R}, x^2 + 1 \\le 0"$.'
+      },
+      {
+        num: 3, chapter: 'C1', chapterLabel: 'Chương I - Bài 1: Mệnh đề', level: 'TH',
+        q: 'Cho mệnh đề kéo theo: "Nếu tứ giác $ABCD$ là hình chữ nhật thì tứ giác $ABCD$ có hai đường chéo bằng nhau". Mệnh đề đảo của mệnh đề trên là:',
+        options: [
+          'Nếu tứ giác $ABCD$ không là hình chữ nhật thì không có hai đường chéo bằng nhau.',
+          'Nếu tứ giác $ABCD$ có hai đường chéo bằng nhau thì tứ giác $ABCD$ là hình chữ nhật.',
+          'Tứ giác $ABCD$ là hình chữ nhật khi và chỉ khi có hai đường chéo bằng nhau.',
+          'Nếu tứ giác $ABCD$ không có hai đường chéo bằng nhau thì không là hình chữ nhật.'
+        ],
+        ans: 1,
+        exp: 'Mệnh đề đảo của "$A \\Rightarrow B$" là "$B \\Rightarrow A$". Ở đây $A$ là "tứ giác $ABCD$ là hình chữ nhật", $B$ là "tứ giác $ABCD$ có hai đường chéo bằng nhau".'
+      },
+      {
+        num: 4, chapter: 'C1', chapterLabel: 'Chương I - Bài 2: Tập hợp và các phép toán trên tập hợp', level: 'NB',
+        q: 'Cho tập hợp $A = \\{x \\in \\mathbb{Z} \\mid -2 < x \\le 3\\}$. Số phần tử của tập hợp $A$ là:',
+        options: ['4', '5', '6', '3'],
+        ans: 1,
+        exp: 'Các số nguyên $x$ thỏa mãn $-2 < x \\le 3$ là $-1; 0; 1; 2; 3$. Vậy $A = \\{-1; 0; 1; 2; 3\\}$ có $5$ phần tử.'
+      },
+      {
+        num: 5, chapter: 'C1', chapterLabel: 'Chương I - Bài 2: Tập hợp và các phép toán trên tập hợp', level: 'NB',
+        q: 'Cho tập hợp $X = \\{a; b; c\\}$. Số tập con của tập hợp $X$ bằng:',
+        options: ['3', '6', '8', '9'],
+        ans: 2,
+        exp: 'Một tập hợp có $n$ phần tử thì có $2^n$ tập con. Với $n = 3$, số tập con là $2^3 = 8$.'
+      },
+      {
+        num: 6, chapter: 'C1', chapterLabel: 'Chương I - Bài 2: Tập hợp và các phép toán trên tập hợp', level: 'TH',
+        q: 'Cho hai tập hợp $A = [-3; 4)$ và $B = (1; 7]$. Tập hợp $A \\cup B$ là:',
+        options: ['$(1; 4)$', '$[-3; 7]$', '$(-3; 7)$', '$[-3; 1]$'],
+        ans: 1,
+        exp: 'Hợp của đoạn $[-3; 4)$ và nửa khoảng $(1; 7]$ là đoạn $[-3; 7]$ vì các khoảng/đoạn giao nhau liên tục từ $-3$ đến $7$.'
+      },
+      {
+        num: 7, chapter: 'C1', chapterLabel: 'Chương I - Bài 2: Tập hợp và các phép toán trên tập hợp', level: 'TH',
+        q: 'Cho tập hợp $A = (-\\infty; 2]$ và $B = (-1; +\\infty)$. Tập hợp $A \\setminus B$ là:',
+        options: ['$(-\\infty; -1]$', '$(-\\infty; -1)$', '$[-1; 2]$', '$(2; +\\infty)$'],
+        ans: 0,
+        exp: '$A \\setminus B$ gồm các phần tử thuộc $A$ nhưng không thuộc $B$. Vì $B = (-1; +\\infty)$ nên phần không thuộc $B$ là $(-\\infty; -1]$. Giao với $A = (-\\infty; 2]$ được $(-\\infty; -1]$.'
+      },
+      {
+        num: 8, chapter: 'C1', chapterLabel: 'Chương I - Bài 2: Tập hợp và các phép toán trên tập hợp', level: 'VD',
+        q: 'Lớp 10A có $45$ học sinh, trong đó có $25$ em thích môn Toán, $20$ em thích môn Ngữ văn và $12$ em thích cả hai môn Toán và Ngữ văn. Hỏi có bao nhiêu học sinh lớp 10A không thích môn nào trong hai môn trên?',
+        options: ['12', '13', '8', '10'],
+        ans: 0,
+        exp: 'Số học sinh thích ít nhất một trong hai môn là $|T \\cup V| = 25 + 20 - 12 = 33$ học sinh. Số học sinh không thích môn nào là $45 - 33 = 12$ học sinh.'
+      },
+
+      // ---------------- CHƯƠNG II: BPT & HỆ BPT BẬC NHẤT HAI ẨN (C9 - C13: 5 câu) ----------------
+      {
+        num: 9, chapter: 'C2', chapterLabel: 'Chương II - Bài 3: Bất phương trình bậc nhất hai ẩn', level: 'NB',
+        q: 'Điểm nào sau đây thuộc miền nghiệm của bất phương trình $3x - 2y + 4 > 0$?',
+        options: ['$M(0; 3)$', '$N(1; 4)$', '$P(-1; 2)$', '$Q(0; 1)$'],
+        ans: 3,
+        exp: 'Thay tọa độ $Q(0; 1)$ vào vế trái: $3(0) - 2(1) + 4 = 2 > 0$ (đúng). Các điểm khác đều cho giá trị vế trái $\\le 0$.'
+      },
+      {
+        num: 10, chapter: 'C2', chapterLabel: 'Chương II - Bài 3: Bất phương trình bậc nhất hai ẩn', level: 'TH',
+        q: 'Hình vẽ biểu diễn miền nghiệm của bất phương trình nào dưới đây là nửa mặt phẳng bờ đường thẳng $d: x + 2y - 4 = 0$ chứa gốc tọa độ $O(0; 0)$ (kể cả bờ $d$)?',
+        options: [
+          '$x + 2y - 4 \\le 0$',
+          '$x + 2y - 4 \\ge 0$',
+          '$x + 2y - 4 < 0$',
+          '$x + 2y - 4 > 0$'
+        ],
+        ans: 0,
+        exp: 'Thay $O(0; 0)$ vào biểu thức $x + 2y - 4$ ta được $-4 < 0$, và miền nghiệm kể cả bờ nên dấu bất phương trình là $\\le$, tức $x + 2y - 4 \\le 0$.'
+      },
+      {
+        num: 11, chapter: 'C2', chapterLabel: 'Chương II - Bài 4: Hệ bất phương trình bậc nhất hai ẩn', level: 'NB',
+        q: 'Cặp số $(x; y) = (1; 2)$ là nghiệm của hệ bất phương trình nào sau đây?',
+        options: [
+          '$\\begin{cases} x + y > 4 \\\\ 2x - y < 1 \\end{cases}$',
+          '$\\begin{cases} x + y \\le 3 \\\\ 2x - y \\ge 0 \\end{cases}$',
+          '$\\begin{cases} x + y \\ge 3 \\\\ 2x - y > 1 \\end{cases}$',
+          '$\\begin{cases} 3x + y < 4 \\\\ x - y > 0 \\end{cases}$'
+        ],
+        ans: 1,
+        exp: 'Với $x = 1, y = 2$: $x + y = 3 \\le 3$ (đúng) và $2x - y = 2(1) - 2 = 0 \\ge 0$ (đúng). Vậy $(1; 2)$ là nghiệm của hệ ở đáp án B.'
+      },
+      {
+        num: 12, chapter: 'C2', chapterLabel: 'Chương II - Bài 4: Hệ bất phương trình bậc nhất hai ẩn', level: 'TH',
+        q: 'Miền nghiệm của hệ bất phương trình $\\begin{cases} x \\ge 0 \\\\ y \\ge 0 \\\\ x + y \\le 3 \\end{cases}$ là một tam giác. Diện tích tam giác đó bằng:',
+        options: ['3', '4,5', '6', '9'],
+        ans: 1,
+        exp: 'Tam giác có ba đỉnh là $O(0; 0)$, $A(3; 0)$ và $B(0; 3)$. Đây là tam giác vuông cân tại $O$ có hai cạnh góc vuông bằng $3$, nên diện tích là $\\frac{1}{2} \\cdot 3 \\cdot 3 = 4,5$.'
+      },
+      {
+        num: 13, chapter: 'C2', chapterLabel: 'Chương II - Bài 4: Hệ bất phương trình bậc nhất hai ẩn', level: 'VD',
+        q: 'Một xưởng sản xuất hai loại sản phẩm I và II. Mỗi kg sản phẩm I cần $2\\text{ kg}$ nguyên liệu A và lãi $30$ nghìn đồng; mỗi kg sản phẩm II cần $1\\text{ kg}$ nguyên liệu A và lãi $20$ nghìn đồng. Xưởng có tối đa $10\\text{ kg}$ nguyên liệu A và sản xuất tối đa $6\\text{ kg}$ sản phẩm II (sản lượng không âm). Lợi nhuận lớn nhất xưởng có thể đạt được (đơn vị: nghìn đồng) là:',
+        options: ['150', '170', '180', '200'],
+        ans: 2,
+        exp: 'Gọi $x, y \\ge 0$ là số kg sản phẩm I và II. Ta có $2x + y \\le 10$, $0 \\le y \\le 6$, $x \\ge 0$. Tại đỉnh $(2; 6)$ của miền nghiệm, lợi nhuận đạt giá trị lớn nhất $F = 30(2) + 20(6) = 180$ (nghìn đồng).'
+      },
+
+      // ---------------- CHƯƠNG III: HỆ THỨC LƯỢNG TRONG TAM GIÁC (C14 - C20: 7 câu) ----------------
+      {
+        num: 14, chapter: 'C3', chapterLabel: 'Chương III - Bài 5: Giá trị lượng giác của một góc từ 0° đến 180°', level: 'NB',
+        q: 'Giá trị của $\\cos 120^\\circ$ bằng:',
+        options: ['$\\dfrac{1}{2}$', '$-\\dfrac{1}{2}$', '$\\dfrac{\\sqrt{3}}{2}$', '$-\\dfrac{\\sqrt{3}}{2}$'],
+        ans: 1,
+        exp: 'Vì $120^\\circ$ và $60^\\circ$ bù nhau nên $\\cos 120^\\circ = -\\cos 60^\\circ = -\\dfrac{1}{2}$.'
+      },
+      {
+        num: 15, chapter: 'C3', chapterLabel: 'Chương III - Bài 5: Giá trị lượng giác của một góc từ 0° đến 180°', level: 'NB',
+        q: 'Trong các khẳng định sau, khẳng định nào đúng với mọi góc $\\alpha \\in [0^\\circ; 180^\\circ]$?',
+        options: [
+          '$\\sin(180^\\circ - \\alpha) = -\\sin\\alpha$',
+          '$\\cos(180^\\circ - \\alpha) = -\\cos\\alpha$',
+          '$\\tan(180^\\circ - \\alpha) = \\tan\\alpha$ ($\\alpha \\ne 90^\\circ$)',
+          '$\\sin^2\\alpha - \\cos^2\\alpha = 1$'
+        ],
+        ans: 1,
+        exp: 'Với hai góc bù nhau $\\alpha$ và $180^\\circ - \\alpha$: $\\sin(180^\\circ - \\alpha) = \\sin\\alpha$, $\\cos(180^\\circ - \\alpha) = -\\cos\\alpha$, $\\tan(180^\\circ - \\alpha) = -\\tan\\alpha$, và $\\sin^2\\alpha + \\cos^2\\alpha = 1$.'
+      },
+      {
+        num: 16, chapter: 'C3', chapterLabel: 'Chương III - Bài 6: Hệ thức lượng trong tam giác', level: 'TH',
+        q: 'Cho tam giác $ABC$ có $AB = 6$, $AC = 4$ và $\\widehat{BAC} = 60^\\circ$. Diện tích tam giác $ABC$ bằng:',
+        options: ['$6\\sqrt{3}$', '$12\\sqrt{3}$', '$6$', '$12$'],
+        ans: 0,
+        exp: 'Áp dụng công thức diện tích tam giác: $S_{\\triangle ABC} = \\dfrac{1}{2} AB \\cdot AC \\cdot \\sin 60^\\circ = \\dfrac{1}{2} \\cdot 6 \\cdot 4 \\cdot \\dfrac{\\sqrt{3}}{2} = 6\\sqrt{3}$.'
+      },
+      {
+        num: 17, chapter: 'C3', chapterLabel: 'Chương III - Bài 6: Hệ thức lượng trong tam giác', level: 'TH',
+        q: 'Cho tam giác $ABC$ có $BC = 8$ và $\\widehat{BAC} = 30^\\circ$. Bán kính đường tròn ngoại tiếp $R$ của tam giác $ABC$ bằng:',
+        options: ['4', '8', '16', '$4\\sqrt{3}$'],
+        ans: 1,
+        exp: 'Theo định lí sin: $\\dfrac{a}{\\sin A} = 2R \\Rightarrow 2R = \\dfrac{8}{\\sin 30^\\circ} = \\dfrac{8}{0,5} = 16 \\Rightarrow R = 8$.'
+      },
+      {
+        num: 18, chapter: 'C3', chapterLabel: 'Chương III - Bài 6: Hệ thức lượng trong tam giác', level: 'TH',
+        q: 'Cho tam giác $ABC$ có $a = 7$, $b = 5$, $c = 8$. Giá trị $\\cos A$ bằng:',
+        options: ['$\\dfrac{1}{2}$', '$\\dfrac{5}{7}$', '$\\dfrac{11}{14}$', '$\\dfrac{3}{4}$'],
+        ans: 0,
+        exp: 'Theo định lí côsin: $\\cos A = \\dfrac{b^2 + c^2 - a^2}{2bc} = \\dfrac{25 + 64 - 49}{2 \\cdot 5 \\cdot 8} = \\dfrac{40}{80} = \\dfrac{1}{2}$.'
+      },
+      {
+        num: 19, chapter: 'C3', chapterLabel: 'Chương III - Bài 6: Hệ thức lượng trong tam giác', level: 'VD',
+        q: 'Từ hai điểm $A$ và $B$ trên bờ sông cách nhau $60\\text{ m}$, người ta ngắm một ngọn hải đăng $C$ ở bờ bên kia và đo được $\\widehat{CAB} = 75^\\circ$, $\\widehat{CBA} = 45^\\circ$. Khoảng cách từ điểm $A$ đến hải đăng $C$ gần nhất với giá trị nào sau đây?',
+        options: ['$60,0\\text{ m}$', '$49,0\\text{ m}$', '$84,9\\text{ m}$', '$52,0\\text{ m}$'],
+        ans: 1,
+        exp: 'Trong $\\triangle ABC$, $\\widehat{ACB} = 180^\\circ - (75^\\circ + 45^\\circ) = 60^\\circ$. Áp dụng định lí sin: $\\dfrac{AC}{\\sin 45^\\circ} = \\dfrac{AB}{\\sin 60^\\circ} \\Rightarrow AC = \\dfrac{60 \\cdot \\sin 45^\\circ}{\\sin 60^\\circ} = 20\\sqrt{6} \\approx 49,0\\text{ m}$.'
+      },
+      {
+        num: 20, chapter: 'C3', chapterLabel: 'Chương III - Bài 6: Hệ thức lượng trong tam giác', level: 'VD',
+        q: 'Một mảnh vườn hình tam giác có độ dài hai cạnh là $12\\text{ m}$ và $15\\text{ m}$, góc xen giữa hai cạnh đó là $150^\\circ$. Diện tích mảnh vườn là:',
+        options: ['$45\\text{ m}^2$', '$90\\text{ m}^2$', '$45\\sqrt{3}\\text{ m}^2$', '$90\\sqrt{3}\\text{ m}^2$'],
+        ans: 0,
+        exp: '$S = \\dfrac{1}{2} \\cdot 12 \\cdot 15 \\cdot \\sin 150^\\circ = \\dfrac{1}{2} \\cdot 180 \\cdot \\dfrac{1}{2} = 45\\text{ m}^2$.'
+      },
+
+      // ---------------- CHƯƠNG IV: VECTƠ (C21 - C31: 11 câu) ----------------
+      {
+        num: 21, chapter: 'C4', chapterLabel: 'Chương IV - Bài 7: Các khái niệm mở đầu', level: 'NB',
+        q: 'Cho hình vuông $ABCD$ có cạnh bằng $a$. Độ dài của vectơ $\\overrightarrow{AC}$ bằng:',
+        options: ['$a$', '$a\\sqrt{2}$', '$2a$', '$\\dfrac{a\\sqrt{2}}{2}$'],
+        ans: 1,
+        exp: 'Độ dài vectơ $\\overrightarrow{AC}$ chính là độ dài đường chéo hình vuông cạnh $a$, bằng $AC = a\\sqrt{2}$.'
+      },
+      {
+        num: 22, chapter: 'C4', chapterLabel: 'Chương IV - Bài 8: Tổng và hiệu của hai vectơ', level: 'NB',
+        q: 'Cho bốn điểm bất kì $A, B, C, D$. Tổng $\\overrightarrow{AB} + \\overrightarrow{CD} + \\overrightarrow{BC} + \\overrightarrow{DA}$ bằng:',
+        options: ['$\\overrightarrow{AC}$', '$\\overrightarrow{BD}$', '$\\overrightarrow{0}$', '$2\\overrightarrow{AC}$'],
+        ans: 2,
+        exp: 'Áp dụng quy tắc cộng vectơ: $(\\overrightarrow{AB} + \\overrightarrow{BC}) + (\\overrightarrow{CD} + \\overrightarrow{DA}) = \\overrightarrow{AC} + \\overrightarrow{CA} = \\overrightarrow{0}$.'
+      },
+      {
+        num: 23, chapter: 'C4', chapterLabel: 'Chương IV - Bài 9: Tích của một vectơ với một số', level: 'TH',
+        q: 'Cho tam giác $ABC$ có $G$ là trọng tâm và $I$ là trung điểm của đoạn thẳng $BC$. Đẳng thức nào sau đây đúng?',
+        options: [
+          '$\\overrightarrow{GA} + \\overrightarrow{GB} + \\overrightarrow{GC} = \\overrightarrow{0}$',
+          '$\\overrightarrow{IA} + \\overrightarrow{IB} + \\overrightarrow{IC} = \\overrightarrow{0}$',
+          '$\\overrightarrow{AG} = \\dfrac{1}{3}\\overrightarrow{AI}$',
+          '$\\overrightarrow{GB} + \\overrightarrow{GC} = \\overrightarrow{GA}$'
+        ],
+        ans: 0,
+        exp: 'Với $G$ là trọng tâm của $\\triangle ABC$, ta luôn có tính chất đặc trưng $\\overrightarrow{GA} + \\overrightarrow{GB} + \\overrightarrow{GC} = \\overrightarrow{0}$.'
+      },
+      {
+        num: 24, chapter: 'C4', chapterLabel: 'Chương IV - Bài 9: Tích của một vectơ với một số', level: 'TH',
+        q: 'Cho hai điểm phân biệt $A$ và $B$. Gọi $M$ là điểm thỏa mãn $\\overrightarrow{MA} + 2\\overrightarrow{MB} = \\overrightarrow{0}$. Khẳng định nào sau đây đúng?',
+        options: [
+          '$M$ là trung điểm của $AB$',
+          '$\\overrightarrow{AM} = \\dfrac{2}{3}\\overrightarrow{AB}$',
+          '$\\overrightarrow{AM} = \\dfrac{1}{3}\\overrightarrow{AB}$',
+          '$\\overrightarrow{BM} = \\dfrac{2}{3}\\overrightarrow{BA}$'
+        ],
+        ans: 1,
+        exp: '$\\overrightarrow{MA} + 2(\\overrightarrow{MA} + \\overrightarrow{AB}) = \\overrightarrow{0} \\Leftrightarrow 3\\overrightarrow{MA} = -2\\overrightarrow{AB} \\Leftrightarrow 3\\overrightarrow{AM} = 2\\overrightarrow{AB} \\Leftrightarrow \\overrightarrow{AM} = \\dfrac{2}{3}\\overrightarrow{AB}$.'
+      },
+      {
+        num: 25, chapter: 'C4', chapterLabel: 'Chương IV - Bài 10: Vectơ trong mặt phẳng tọa độ', level: 'NB',
+        q: 'Trong mặt phẳng tọa độ $Oxy$, cho $\\overrightarrow{u} = (2; -3)$ và $\\overrightarrow{v} = (-4; 1)$. Tọa độ của vectơ $\\overrightarrow{u} + \\overrightarrow{v}$ là:',
+        options: ['$(-2; -2)$', '$(6; -4)$', '$(-2; 4)$', '$(2; -2)$'],
+        ans: 0,
+        exp: '$\\overrightarrow{u} + \\overrightarrow{v} = (2 + (-4); -3 + 1) = (-2; -2)$.'
+      },
+      {
+        num: 26, chapter: 'C4', chapterLabel: 'Chương IV - Bài 10: Vectơ trong mặt phẳng tọa độ', level: 'NB',
+        q: 'Trong mặt phẳng tọa độ $Oxy$, cho hai điểm $A(1; -2)$ và $B(5; 4)$. Tọa độ của vectơ $\\overrightarrow{AB}$ là:',
+        options: ['$(6; 2)$', '$(4; 6)$', '$(-4; -6)$', '$(3; 1)$'],
+        ans: 1,
+        exp: '$\\overrightarrow{AB} = (x_B - x_A; y_B - y_A) = (5 - 1; 4 - (-2)) = (4; 6)$.'
+      },
+      {
+        num: 27, chapter: 'C4', chapterLabel: 'Chương IV - Bài 10: Vectơ trong mặt phẳng tọa độ', level: 'TH',
+        q: 'Trong mặt phẳng tọa độ $Oxy$, cho tam giác $ABC$ có $A(0; 3)$, $B(3; -1)$ và $C(-3; 4)$. Tọa độ trọng tâm $G$ của tam giác $ABC$ là:',
+        options: ['$(0; 2)$', '$(0; 6)$', '$(1; 2)$', '$(2; 0)$'],
+        ans: 0,
+        exp: '$x_G = \\dfrac{0 + 3 + (-3)}{3} = 0$; $y_G = \\dfrac{3 + (-1) + 4}{3} = \\dfrac{6}{3} = 2$. Vậy $G(0; 2)$.'
+      },
+      {
+        num: 28, chapter: 'C4', chapterLabel: 'Chương IV - Bài 10: Vectơ trong mặt phẳng tọa độ', level: 'VD',
+        q: 'Trong mặt phẳng tọa độ $Oxy$, cho $A(-1; 2)$, $B(3; 4)$ và $C(2; -1)$. Tìm tọa độ điểm $D$ sao cho tứ giác $ABCD$ là hình bình hành.',
+        options: ['$D(-2; -3)$', '$D(6; 1)$', '$D(2; 3)$', '$D(-2; 3)$'],
+        ans: 0,
+        exp: '$ABCD$ là hình bình hành $\\Leftrightarrow \\overrightarrow{AB} = \\overrightarrow{DC}$. Ta có $\\overrightarrow{AB} = (4; 2)$, $\\overrightarrow{DC} = (2 - x_D; -1 - y_D)$. Suy ra $2 - x_D = 4 \\Rightarrow x_D = -2$ và $-1 - y_D = 2 \\Rightarrow y_D = -3$. Vậy $D(-2; -3)$.'
+      },
+      {
+        num: 29, chapter: 'C4', chapterLabel: 'Chương IV - Bài 11: Tích vô hướng của hai vectơ', level: 'TH',
+        q: 'Trong mặt phẳng tọa độ $Oxy$, cho $\\overrightarrow{a} = (3; -2)$ và $\\overrightarrow{b} = (4; 6)$. Tích vô hướng $\\overrightarrow{a} \\cdot \\overrightarrow{b}$ bằng:',
+        options: ['0', '24', '12', '$-24$'],
+        ans: 0,
+        exp: '$\\overrightarrow{a} \\cdot \\overrightarrow{b} = 3 \\cdot 4 + (-2) \\cdot 6 = 12 - 12 = 0$.'
+      },
+      {
+        num: 30, chapter: 'C4', chapterLabel: 'Chương IV - Bài 11: Tích vô hướng của hai vectơ', level: 'VD',
+        q: 'Cho tam giác đều $ABC$ có cạnh bằng $a$. Tích vô hướng $\\overrightarrow{AB} \\cdot \\overrightarrow{AC}$ bằng:',
+        options: ['$\\dfrac{a^2}{2}$', '$-\\dfrac{a^2}{2}$', '$a^2$', '$\\dfrac{a^2\\sqrt{3}}{2}$'],
+        ans: 0,
+        exp: 'Trong tam giác đều $ABC$, góc giữa $\\overrightarrow{AB}$ và $\\overrightarrow{AC}$ bằng $60^\\circ$. Do đó $\\overrightarrow{AB} \\cdot \\overrightarrow{AC} = AB \\cdot AC \\cdot \\cos 60^\\circ = a \\cdot a \\cdot \\dfrac{1}{2} = \\dfrac{a^2}{2}$.'
+      },
+      {
+        num: 31, chapter: 'C4', chapterLabel: 'Chương IV - Bài 11: Tích vô hướng của hai vectơ', level: 'VD',
+        q: 'Trong mặt phẳng tọa độ $Oxy$, cho hai vectơ $\\overrightarrow{u} = (1; 3)$ và $\\overrightarrow{v} = (-2; 4)$. Góc giữa hai vectơ $\\overrightarrow{u}$ và $\\overrightarrow{v}$ bằng:',
+        options: ['$45^\\circ$', '$60^\\circ$', '$90^\\circ$', '$135^\\circ$'],
+        ans: 0,
+        exp: '$\\cos(\\overrightarrow{u}, \\overrightarrow{v}) = \\dfrac{1(-2) + 3(4)}{\\sqrt{1^2+3^2}\\sqrt{(-2)^2+4^2}} = \\dfrac{10}{\\sqrt{10}\\cdot 2\\sqrt{5}} = \\dfrac{10}{10\\sqrt{2}} = \\dfrac{\\sqrt{2}}{2} \\Rightarrow (\\overrightarrow{u}, \\overrightarrow{v}) = 45^\\circ$.'
+      },
+
+      // ---------------- CHƯƠNG V: CÁC SỐ ĐẶC TRƯNG MẪU SỐ LIỆU KHÔNG GHÉP NHÓM (C32 - C39: 8 câu) ----------------
+      {
+        num: 32, chapter: 'C5', chapterLabel: 'Chương V - Bài 12: Số gần đúng và sai số', level: 'NB',
+        q: 'Cho số gần đúng $a = 2,71828$ với độ chính xác $d = 0,001$. Số quy tròn của $a$ là:',
+        options: ['$2,72$', '$2,718$', '$2,7183$', '$2,7$'],
+        ans: 0,
+        exp: 'Vì độ chính xác $d = 0,001$ (hàng phần nghìn) nên ta quy tròn số $a$ đến hàng phần trăm (một bậc cao hơn hàng phần nghìn). Số $2,71828$ quy tròn đến hàng phần trăm được $2,72$.'
+      },
+      {
+        num: 33, chapter: 'C5', chapterLabel: 'Chương V - Bài 12: Số gần đúng và sai số', level: 'TH',
+        q: 'Một nhân viên đo chiều dài của một chiếc bàn được kết quả là $l = 154,6\\text{ cm} \\pm 0,2\\text{ cm}$. Sai số tương đối của phép đo này là:',
+        options: ['$\\approx 0,13\\%$', '$\\approx 1,3\\%$', '$\\approx 0,2\\%$', '$\\approx 1,29\\%$'],
+        ans: 0,
+        exp: 'Sai số tương đối $\\delta_l \\le \\dfrac{d}{|\\overline{a}|} = \\dfrac{0,2}{154,6} \\approx 0,0012936 \\approx 0,13\\%$.'
+      },
+      {
+        num: 34, chapter: 'C5', chapterLabel: 'Chương V - Bài 13: Các số đặc trưng đo xu thế trung tâm', level: 'NB',
+        q: 'Số trung bình cộng của mẫu số liệu: $5; 7; 8; 10; 10$ là:',
+        options: ['8', '8,5', '10', '7,5'],
+        ans: 0,
+        exp: '$\\overline{x} = \\dfrac{5 + 7 + 8 + 10 + 10}{5} = \\dfrac{40}{5} = 8$.'
+      },
+      {
+        num: 35, chapter: 'C5', chapterLabel: 'Chương V - Bài 13: Các số đặc trưng đo xu thế trung tâm', level: 'TH',
+        q: 'Cho mẫu số liệu gồm $6$ giá trị đã sắp xếp theo thứ tự không giảm: $12; 15; 18; 20; 22; 25$. Trung vị của mẫu số liệu trên là:',
+        options: ['18', '19', '20', '18,5'],
+        ans: 1,
+        exp: 'Mẫu có $n = 6$ (chẵn) giá trị, trung vị là trung bình cộng của hai giá trị chính giữa (thứ 3 và thứ 4): $M_e = \\dfrac{18 + 20}{2} = 19$.'
+      },
+      {
+        num: 36, chapter: 'C5', chapterLabel: 'Chương V - Bài 13: Các số đặc trưng đo xu thế trung tâm', level: 'TH',
+        q: 'Tứ phân vị thứ nhất $Q_1$ của mẫu số liệu: $4; 6; 7; 9; 11; 14; 18$ là:',
+        options: ['6', '7', '9', '14'],
+        ans: 0,
+        exp: 'Mẫu có $n = 7$ số liệu xếp tăng dần, trung vị $Q_2 = 9$. Nửa dưới (bên trái $Q_2$) là $4; 6; 7$, có trung vị là $Q_1 = 6$.'
+      },
+      {
+        num: 37, chapter: 'C5', chapterLabel: 'Chương V - Bài 14: Các số đặc trưng đo độ phân tán', level: 'NB',
+        q: 'Khoảng biến thiên $R$ của mẫu số liệu: $14; 9; 21; 17; 11; 25$ là:',
+        options: ['11', '16', '12', '7'],
+        ans: 1,
+        exp: 'Giá trị lớn nhất $x_{\\max} = 25$, giá trị nhỏ nhất $x_{\\min} = 9$. Khoảng biến thiên $R = x_{\\max} - x_{\\min} = 25 - 9 = 16$.'
+      },
+      {
+        num: 38, chapter: 'C5', chapterLabel: 'Chương V - Bài 14: Các số đặc trưng đo độ phân tán', level: 'TH',
+        q: 'Khoảng tứ phân vị $\\Delta_Q = Q_3 - Q_1$ của mẫu số liệu đã sắp xếp: $3; 5; 7; 8; 10; 12; 14; 16$ là:',
+        options: ['7', '8,5', '6', '13'],
+        ans: 0,
+        exp: 'Mẫu có $n = 8$: nửa dưới $3; 5; 7; 8 \\Rightarrow Q_1 = \\dfrac{5+7}{2} = 6$; nửa trên $10; 12; 14; 16 \\Rightarrow Q_3 = \\dfrac{12+14}{2} = 13$. Suy ra $\\Delta_Q = 13 - 6 = 7$.'
+      },
+      {
+        num: 39, chapter: 'C5', chapterLabel: 'Chương V - Bài 14: Các số đặc trưng đo độ phân tán', level: 'VD',
+        q: 'Hai vận động viên bắn súng A và B cùng bắn 5 viên đạt điểm như sau: VĐV A: $8; 9; 9; 9; 10$; VĐV B: $6; 8; 9; 10; 12$. Nhận xét nào sau đây đúng dựa trên độ lệch chuẩn?',
+        options: [
+          'Hai VĐV có điểm trung bình khác nhau nhưng độ ổn định bằng nhau.',
+          'VĐV A có độ lệch chuẩn nhỏ hơn nên bắn ổn định hơn VĐV B.',
+          'VĐV B có độ lệch chuẩn nhỏ hơn nên bắn ổn định hơn VĐV A.',
+          'Độ lệch chuẩn của hai VĐV đều bằng $0$.'
+        ],
+        ans: 1,
+        exp: 'Cả hai đều có điểm trung bình $\\overline{x}_A = \\overline{x}_B = 9$. VĐV A có các điểm tập trung sát $9$ nên phương sai và độ lệch chuẩn nhỏ hơn VĐV B ($s_A \\approx 0,63 < s_B \\approx 2,00$), do đó VĐV A bắn ổn định hơn.'
+      }
+    ];
+
+    // Chuẩn hóa nhẹ các câu đã ghi chú tinh chỉnh trong giải thích để đề bài & đáp án khớp 100%
+    QUESTIONS[8].q = 'Điểm nào sau đây thuộc miền nghiệm của bất phương trình $3x - 2y + 4 > 0$?';
+    QUESTIONS[8].options = ['$M(0; 3)$', '$N(1; 4)$', '$P(-1; 2)$', '$Q(0; 1)$'];
+    QUESTIONS[8].ans = 3;
+    QUESTIONS[8].exp = 'Thay $Q(0; 1)$ vào vế trái: $3(0) - 2(1) + 4 = 2 > 0$ (đúng). Các điểm khác đều cho giá trị vế trái $\\le 0$.';
+
+    QUESTIONS[12].ans = 2;
+    QUESTIONS[12].exp = 'Gọi $x, y \\ge 0$ là số kg sản phẩm I và II. Ta có $2x + y \\le 10$, $0 \\le y \\le 6$, $x \\ge 0$. Tại đỉnh $(2; 6)$ của miền nghiệm, lợi nhuận đạt giá trị lớn nhất $F = 30(2) + 20(6) = 180$ (nghìn đồng).';
+
+    QUESTIONS[18].q = 'Từ hai điểm $A$ và $B$ trên bờ sông cách nhau $60\\text{ m}$, người ta ngắm một ngọn hải đăng $C$ ở bờ bên kia và đo được $\\widehat{CAB} = 75^\\circ$, $\\widehat{CBA} = 45^\\circ$. Khoảng cách từ điểm $A$ đến hải đăng $C$ gần nhất với giá trị nào sau đây?';
+    QUESTIONS[18].options = ['$60,0\\text{ m}$', '$49,0\\text{ m}$', '$84,9\\text{ m}$', '$52,0\\text{ m}$'];
+    QUESTIONS[18].ans = 1;
+    QUESTIONS[18].exp = 'Trong $\\triangle ABC$, $\\widehat{ACB} = 180^\\circ - (75^\\circ + 45^\\circ) = 60^\\circ$. Áp dụng định lí sin: $\\dfrac{AC}{\\sin 45^\\circ} = \\dfrac{AB}{\\sin 60^\\circ} \\Rightarrow AC = \\dfrac{60 \\cdot \\sin 45^\\circ}{\\sin 60^\\circ} = 20\\sqrt{6} \\approx 49,0\\text{ m}$.';
+
+    QUESTIONS[30].q = 'Trong mặt phẳng tọa độ $Oxy$, cho hai vectơ $\\overrightarrow{u} = (1; 3)$ và $\\overrightarrow{v} = (-2; 4)$. Góc giữa hai vectơ $\\overrightarrow{u}$ và $\\overrightarrow{v}$ bằng:';
+    QUESTIONS[30].options = ['$45^\\circ$', '$60^\\circ$', '$90^\\circ$', '$135^\\circ$'];
+    QUESTIONS[30].ans = 0;
+    QUESTIONS[30].exp = '$\\cos(\\overrightarrow{u}, \\overrightarrow{v}) = \\dfrac{1(-2) + 3(4)}{\\sqrt{1^2+3^2}\\sqrt{(-2)^2+4^2}} = \\dfrac{10}{\\sqrt{10}\\cdot 2\\sqrt{5}} = \\dfrac{10}{10\\sqrt{2}} = \\dfrac{\\sqrt{2}}{2} \\Rightarrow (\\overrightarrow{u}, \\overrightarrow{v}) = 45^\\circ$.';
+
+    QUESTIONS[37].q = 'Khoảng tứ phân vị $\\Delta_Q = Q_3 - Q_1$ của mẫu số liệu đã sắp xếp: $3; 5; 7; 8; 10; 12; 14; 16$ là:';
+    QUESTIONS[37].options = ['7', '8,5', '6', '13'];
+    QUESTIONS[37].ans = 0;
+    QUESTIONS[37].exp = 'Mẫu có $n = 8$: nửa dưới $3; 5; 7; 8 \\Rightarrow Q_1 = \\dfrac{5+7}{2} = 6$; nửa trên $10; 12; 14; 16 \\Rightarrow Q_3 = \\dfrac{12+14}{2} = 13$. Suy ra $\\Delta_Q = 13 - 6 = 7$.';
+
+    // =========================================================================
+    // TRẠNG THÁI ỨNG DỤNG
+    // =========================================================================
+    let selectedChapter = 'ALL';
+    let timerSecondsSetting = 45;
+    let activeQuestions = [];
+    let currentIndex = 0;
+    let xp = 0;
+    let streak = 0;
+    let bestStreak = 0;
+    let correctCount = 0;
+    let timeLeft = 45;
+    let timerInterval = null;
+    let answeredCurrent = false;
+    let attemptHistory = [];
+
+    const OPT_LETTERS = ['A', 'B', 'C', 'D'];
+    const OPT_CLASSES = ['opt-A', 'opt-B', 'opt-C', 'opt-D'];
+
+    function showToast(msg, isError = false) {
+      const box = document.getElementById('toastBox');
+      const icon = document.getElementById('toastIcon');
+      const text = document.getElementById('toastText');
+      icon.textContent = isError ? '!' : '✓';
+      icon.className = isError ? 'text-rose-400 font-black' : 'text-emerald-400 font-black';
+      text.textContent = msg;
+      box.classList.remove('hidden');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => box.classList.add('hidden'), 2600);
+    }
+
+    function typesetMath(targetEl) {
+      if (window.MathJax && typeof window.MathJax.typesetPromise === 'function') {
+        window.MathJax.typesetPromise(targetEl ? [targetEl] : undefined).catch(() => {});
+      }
+    }
+
+    function switchView(viewName) {
+      clearInterval(timerInterval);
+      document.getElementById('lobbyView').classList.toggle('hidden', viewName !== 'lobby');
+      document.getElementById('quizView').classList.toggle('hidden', viewName !== 'quiz');
+      document.getElementById('resultView').classList.toggle('hidden', viewName !== 'result');
+      document.getElementById('exportView').classList.toggle('hidden', viewName !== 'export');
+
+      const navQuiz = document.getElementById('navQuizBtn');
+      const navExport = document.getElementById('navExportBtn');
+
+      if (viewName === 'export') {
+        navQuiz.className = 'rounded-xl border border-indigo-200 bg-indigo-50 px-3.5 py-2 text-xs sm:text-sm font-bold text-indigo-700 hover:bg-indigo-100 transition cursor-pointer';
+        navExport.className = 'rounded-xl bg-indigo-600 px-3.5 py-2 text-xs sm:text-sm font-bold text-white shadow-sm hover:bg-indigo-700 transition cursor-pointer';
+        renderExportPreview();
+      } else {
+        navQuiz.className = 'rounded-xl bg-indigo-600 px-3.5 py-2 text-xs sm:text-sm font-bold text-white shadow-sm hover:bg-indigo-700 transition cursor-pointer';
+        navExport.className = 'rounded-xl border border-indigo-200 bg-indigo-50 px-3.5 py-2 text-xs sm:text-sm font-bold text-indigo-700 hover:bg-indigo-100 transition cursor-pointer';
+      }
+
+      typesetMath(document.body);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function renderChapterFilters() {
+      const container = document.getElementById('chapterFilterGroup');
+      container.innerHTML = '';
+      CHAPTERS.forEach(ch => {
+        const count = ch.id === 'ALL' ? QUESTIONS.length : QUESTIONS.filter(q => q.chapter === ch.id).length;
+        const isSelected = selectedChapter === ch.id;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.onclick = () => {
+          selectedChapter = ch.id;
+          document.getElementById('selectedCountBadge').textContent = `${count} câu hỏi`;
+          renderChapterFilters();
+          typesetMath(container);
+        };
+        btn.className = `text-left rounded-xl border-2 p-3.5 transition cursor-pointer ${
+          isSelected
+            ? 'border-indigo-600 bg-indigo-50/90 text-indigo-950 shadow-sm'
+            : 'border-slate-200 bg-white text-slate-700 hover:border-indigo-300'
+        }`;
+        btn.innerHTML = `
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-sm font-bold">${ch.name}</span>
+            <span class="rounded-md px-2 py-0.5 text-xs font-extrabold ${
+              isSelected ? 'bg-indigo-600 text-white' : 'bg-slate-100 text-slate-600'
+            }">${count}</span>
+          </div>
+        `;
+        container.appendChild(btn);
+      });
+      typesetMath(container);
+    }
+
+    function selectTimerMode(sec) {
+      timerSecondsSetting = sec;
+      document.querySelectorAll('.timer-choice').forEach(btn => {
+        const val = Number(btn.getAttribute('data-time'));
+        if (val === sec) {
+          btn.className = 'timer-choice rounded-xl border-2 border-indigo-600 bg-indigo-50 py-2.5 text-sm font-bold text-indigo-700 cursor-pointer';
+        } else {
+          btn.className = 'timer-choice rounded-xl border-2 border-slate-200 py-2.5 text-sm font-bold text-slate-700 hover:border-indigo-400 cursor-pointer';
+        }
+      });
+    }
+
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function startQuiz() {
+      const pool = selectedChapter === 'ALL'
+        ? [...QUESTIONS]
+        : QUESTIONS.filter(q => q.chapter === selectedChapter);
+
+      const shuffleQ = document.getElementById('shuffleQuestionsToggle').checked;
+      const shuffleOpt = document.getElementById('shuffleOptionsToggle').checked;
+
+      const orderedPool = shuffleQ ? shuffleArray(pool) : pool;
+
+      activeQuestions = orderedPool.map(item => {
+        let indexedOpts = item.options.map((text, idx) => ({
+          text,
+          isCorrect: idx === item.ans
+        }));
+        if (shuffleOpt) {
+          indexedOpts = shuffleArray(indexedOpts);
+        }
+        const newCorrectIdx = indexedOpts.findIndex(o => o.isCorrect);
+        return {
+          ...item,
+          shuffledOptions: indexedOpts.map(o => o.text),
+          shuffledAns: newCorrectIdx
+        };
+      });
+
+      currentIndex = 0;
+      xp = 0;
+      streak = 0;
+      bestStreak = 0;
+      correctCount = 0;
+      attemptHistory = [];
+
+      switchView('quiz');
+      renderQuestion();
+    }
+
+    function formatLevelName(lvl) {
+      if (lvl === 'NB') return { text: 'Nhận biết', cls: 'bg-blue-100 text-blue-700' };
+      if (lvl === 'TH') return { text: 'Thông hiểu', cls: 'bg-emerald-100 text-emerald-700' };
+      return { text: 'Vận dụng', cls: 'bg-amber-100 text-amber-800' };
+    }
+
+    function renderQuestion() {
+      clearInterval(timerInterval);
+      answeredCurrent = false;
+
+      const q = activeQuestions[currentIndex];
+      const total = activeQuestions.length;
+
+      document.getElementById('questionCounter').textContent = `Câu ${currentIndex + 1} / ${total}`;
+      const lvlInfo = formatLevelName(q.level);
+      const lvlBadge = document.getElementById('qLevelBadge');
+      lvlBadge.textContent = lvlInfo.text;
+      lvlBadge.className = `rounded-lg px-2.5 py-1 text-xs font-bold ${lvlInfo.cls}`;
+
+      document.getElementById('qCodeBadge').textContent = `Mã gốc: C${q.num}`;
+      document.getElementById('streakPill').textContent = `🔥 Streak: ${streak}`;
+      document.getElementById('xpPill').textContent = `⭐ ${xp} XP`;
+      document.getElementById('progressBar').style.width = `${((currentIndex) / total) * 100}%`;
+
+      document.getElementById('qChapterLabel').textContent = q.chapterLabel;
+      document.getElementById('questionText').textContent = q.q;
+
+      const optsContainer = document.getElementById('optionsContainer');
+      optsContainer.innerHTML = '';
+
+      q.shuffledOptions.forEach((optText, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.onclick = () => handleSelectOption(idx);
+        btn.className = `opt-btn ${OPT_CLASSES[idx]} rounded-2xl p-4 sm:p-5 text-left text-white flex items-start gap-3.5 cursor-pointer`;
+        btn.innerHTML = `
+          <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-black/20 font-black text-sm">
+            ${OPT_LETTERS[idx]}
+          </span>
+          <span class="text-sm sm:text-base font-bold leading-snug pt-0.5">${optText}</span>
+        `;
+        optsContainer.appendChild(btn);
+      });
+
+      const fbBox = document.getElementById('feedbackBox');
+      fbBox.classList.add('hidden');
+
+      const nextBtn = document.getElementById('nextQuestionBtn');
+      nextBtn.disabled = true;
+      nextBtn.textContent = (currentIndex === total - 1) ? 'Xem tổng kết 🏆' : 'Câu tiếp theo →';
+
+      // Khởi động đồng hồ nếu có giới hạn thời gian
+      const timerPill = document.getElementById('timerPill');
+      if (timerSecondsSetting > 0) {
+        timeLeft = timerSecondsSetting;
+        timerPill.textContent = `⏱️ ${timeLeft}s`;
+        timerPill.className = 'rounded-xl bg-emerald-100 px-3 py-1.5 text-xs sm:text-sm font-extrabold text-emerald-800';
+
+        timerInterval = setInterval(() => {
+          timeLeft -= 1;
+          timerPill.textContent = `⏱️ ${timeLeft}s`;
+          if (timeLeft <= 8) {
+            timerPill.className = 'rounded-xl bg-rose-100 px-3 py-1.5 text-xs sm:text-sm font-extrabold text-rose-700 animate-pulse';
+          }
+          if (timeLeft <= 0) {
+            clearInterval(timerInterval);
+            handleSelectOption(-1); // Hết giờ
+          }
+        }, 1000);
+      } else {
+        timerPill.textContent = '⏱️ ∞';
+        timerPill.className = 'rounded-xl bg-slate-100 px-3 py-1.5 text-xs sm:text-sm font-extrabold text-slate-700';
+      }
+
+      typesetMath(document.getElementById('quizView'));
+    }
+
+    function handleSelectOption(selectedIdx) {
+      if (answeredCurrent) return;
+      answeredCurrent = true;
+      clearInterval(timerInterval);
+
+      const q = activeQuestions[currentIndex];
+      const isCorrect = (selectedIdx === q.shuffledAns);
+      const btns = document.querySelectorAll('#optionsContainer .opt-btn');
+
+      btns.forEach((btn, idx) => {
+        btn.disabled = true;
+        if (idx === q.shuffledAns) {
+          btn.classList.add('ring-4', 'ring-emerald-300');
+        } else if (idx === selectedIdx && !isCorrect) {
+          btn.classList.add('opacity-55', 'ring-4', 'ring-rose-300');
+        } else {
+          btn.classList.add('opacity-45');
+        }
+      });
+
+      let gainedXp = 0;
+      if (isCorrect) {
+        correctCount += 1;
+        streak += 1;
+        if (streak > bestStreak) bestStreak = streak;
+
+        const speedBonus = timerSecondsSetting > 0
+          ? Math.round((Math.max(0, timeLeft) / timerSecondsSetting) * 50)
+          : 25;
+        const streakBonus = streak >= 2 ? 25 : 0;
+        gainedXp = 100 + speedBonus + streakBonus;
+        xp += gainedXp;
+      } else {
+        streak = 0;
+      }
+
+      document.getElementById('streakPill').textContent = `🔥 Streak: ${streak}`;
+      document.getElementById('xpPill').textContent = `⭐ ${xp} XP`;
+
+      const fbBox = document.getElementById('feedbackBox');
+      const fbTitle = document.getElementById('feedbackTitle');
+      const fbXp = document.getElementById('feedbackXpGain');
+      const fbExp = document.getElementById('feedbackExplanation');
+
+      fbBox.classList.remove('hidden');
+      if (isCorrect) {
+        fbBox.className = 'rounded-2xl p-5 border border-emerald-200 bg-emerald-50/90 space-y-2 animate-pop';
+        fbTitle.className = 'text-base font-extrabold text-emerald-800';
+        fbTitle.textContent = `🎉 Chính xác! Đáp án đúng là ${OPT_LETTERS[q.shuffledAns]}.`;
+        fbXp.className = 'text-xs font-extrabold px-2.5 py-1 rounded-lg bg-emerald-600 text-white';
+        fbXp.textContent = `+${gainedXp} XP`;
+      } else {
+        fbBox.className = 'rounded-2xl p-5 border border-rose-200 bg-rose-50/90 space-y-2 animate-pop';
+        fbTitle.className = 'text-base font-extrabold text-rose-800';
+        fbTitle.textContent = selectedIdx === -1
+          ? `⏰ Hết thời gian! Đáp án đúng là ${OPT_LETTERS[q.shuffledAns]}.`
+          : `❌ Chưa chính xác! Đáp án đúng là ${OPT_LETTERS[q.shuffledAns]}.`;
+        fbXp.className = 'text-xs font-extrabold px-2.5 py-1 rounded-lg bg-rose-100 text-rose-700';
+        fbXp.textContent = 'Streak về 0';
+      }
+
+      fbExp.innerHTML = `<strong>Lời giải:</strong> ${q.exp}`;
+      document.getElementById('nextQuestionBtn').disabled = false;
+
+      attemptHistory.push({
+        q,
+        selectedIdx,
+        isCorrect,
+        gainedXp
+      });
+
+      typesetMath(fbBox);
+    }
+
+    function nextQuestion() {
+      if (!answeredCurrent) return;
+      if (currentIndex < activeQuestions.length - 1) {
+        currentIndex += 1;
+        renderQuestion();
+      } else {
+        showResultView();
+      }
+    }
+
+    function confirmQuitQuiz() {
+      clearInterval(timerInterval);
+      switchView('lobby');
+      showToast('Đã quay lại sảnh thiết lập ôn tập.');
+    }
+
+    function showResultView() {
+      clearInterval(timerInterval);
+      document.getElementById('progressBar').style.width = '100%';
+      switchView('result');
+
+      const total = activeQuestions.length;
+      const score10 = total > 0 ? ((correctCount / total) * 10).toFixed(1).replace('.', ',') : '0,0';
+
+      document.getElementById('score10Value').textContent = score10;
+      document.getElementById('correctCountValue').textContent = `${correctCount}/${total}`;
+      document.getElementById('totalXpValue').textContent = `${xp}`;
+      document.getElementById('bestStreakValue').textContent = `${bestStreak}`;
+      document.getElementById('resultSummarySub').textContent =
+        `Bạn trả lời đúng ${correctCount} trên ${total} câu hỏi (${Math.round((correctCount / Math.max(1, total)) * 100)}%).`;
+
+      const listEl = document.getElementById('reviewList');
+      listEl.innerHTML = '';
+
+      attemptHistory.forEach((item, idx) => {
+        const userAnsText = item.selectedIdx >= 0
+          ? `${OPT_LETTERS[item.selectedIdx]}. ${item.q.shuffledOptions[item.selectedIdx]}`
+          : 'Không trả lời (Hết giờ)';
+        const rightAnsText = `${OPT_LETTERS[item.q.shuffledAns]}. ${item.q.shuffledOptions[item.q.shuffledAns]}`;
+
+        const card = document.createElement('div');
+        card.className = `rounded-2xl border p-4 space-y-1.5 ${
+          item.isCorrect ? 'border-emerald-200 bg-emerald-50/40' : 'border-rose-200 bg-rose-50/40'
+        }`;
+        card.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="text-xs font-extrabold ${item.isCorrect ? 'text-emerald-700' : 'text-rose-700'}">
+              ${item.isCorrect ? '✓ ĐÚNG' : '✕ SAI'} • Câu ${idx + 1} (Mã gốc C${item.q.num} - ${item.q.chapterLabel})
+            </span>
+            <span class="text-xs font-bold text-purple-700">+${item.gainedXp} XP</span>
+          </div>
+          <div class="text-sm font-bold text-slate-900">${item.q.q}</div>
+          <div class="text-xs text-slate-700"><strong>Bạn chọn:</strong> ${userAnsText}</div>
+          <div class="text-xs text-emerald-800"><strong>Đáp án đúng:</strong> ${rightAnsText}</div>
+          <div class="text-xs text-slate-600 pt-1"><strong>Giải thích:</strong> ${item.q.exp}</div>
+        `;
+        listEl.appendChild(card);
+      });
+
+      typesetMath(listEl);
+    }
+
+    // =========================================================================
+    // XUẤT DỮ LIỆU CSV & MÃ CÂU HỎI QUIZIZZ / CANVAS
+    // =========================================================================
+    function buildFormattedTextBank() {
+      return QUESTIONS.map(q => {
+        const opts = q.options.map((o, i) => `  ${OPT_LETTERS[i]}. ${o}`).join('\n');
+        return [
+          `[C${q.num}] (${q.level} | ${q.chapterLabel})`,
+          q.q,
+          opts,
+          `Đáp án đúng: ${OPT_LETTERS[q.ans]}`,
+          `Giải thích: ${q.exp}`,
+          '------------------------------------------------------------'
+        ].join('\n');
+      }).join('\n\n');
+    }
+
+    function renderExportPreview() {
+      document.getElementById('exportPreviewArea').value = buildFormattedTextBank();
+    }
+
+    function copyFormattedBank() {
+      const text = buildFormattedTextBank();
+      const temp = document.createElement('textarea');
+      temp.value = text;
+      document.body.appendChild(temp);
+      temp.select();
+      try {
+        document.execCommand('copy');
+        showToast('Đã sao chép toàn bộ 39 câu hỏi & đáp án!');
+      } catch (e) {
+        showToast('Không thể sao chép tự động, vui lòng bôi đen trong ô xem trước.', true);
+      }
+      document.body.removeChild(temp);
+    }
+
+    function csvEscape(val) {
+      const str = String(val ?? '').replace(/"/g, '""');
+      return `"${str}"`;
+    }
+
+    function downloadCSV() {
+      const headers = [
+        'Question_Number',
+        'Chapter',
+        'Level',
+        'Question_Text',
+        'Option_A',
+        'Option_B',
+        'Option_C',
+        'Option_D',
+        'Correct_Option',
+        'Explanation'
+      ];
+
+      const rows = QUESTIONS.map(q => [
+        `C${q.num}`,
+        q.chapterLabel,
+        q.level,
+        q.q,
+        q.options[0],
+        q.options[1],
+        q.options[2],
+        q.options[3],
+        OPT_LETTERS[q.ans],
+        q.exp
+      ].map(csvEscape).join(','));
+
+      const csvContent = '\uFEFF' + [headers.map(csvEscape).join(','), ...rows].join('\n');
+      const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+
+      const link = document.createElement('a');
+      link.href = url;
+      link.setAttribute('download', 'On_Tap_CK1_Toan_10_2026_2027_39_Cau.csv');
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      URL.revokeObjectURL(url);
+
+      showToast('Đã tải tệp CSV (39 câu hỏi Toán 10 CK1)!');
+    }
+
+    // Khởi tạo giao diện ban đầu
+    window.addEventListener('DOMContentLoaded', () => {
+      renderChapterFilters();
+      renderExportPreview();
+      typesetMath(document.body);
+    });
+  </script>
+</body>
+</html>
